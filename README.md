@@ -1,97 +1,116 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+<div align="center">
+  <img src="logo.png" alt="1024 Wallet" width="120" />
 
-# Getting Started
+  <h1>1024 Wallet</h1>
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+  <p>
+    A modern, open-source, multi-chain crypto wallet built with React Native.
+  </p>
 
-## Step 1: Start Metro
+  <p>
+    <a href="https://1024wallet.com">Website</a> ·
+    <a href="https://github.com/1024-foundation/1024-wallet/releases">Releases</a> ·
+    <a href="https://github.com/1024-foundation/1024-wallet/issues">Issues</a>
+  </p>
+</div>
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Download
 
-```sh
-# Using npm
-npm start
+> [!WARNING]
+> Pre-release builds. These are **debug / test builds** intended for development and early preview. Do **not** store significant funds on them.
 
-# OR using Yarn
-yarn start
+| Platform | Build | Link |
+| --- | --- | --- |
+| Android | Debug APK | [Latest Release](https://github.com/1024-foundation/1024-wallet/releases/latest) |
+| iOS | TestFlight | _Coming soon — see [iOS Beta Access](#ios-beta-access) below_ |
+
+### Android — install the APK
+
+1. Download `1024Wallet-android-debug-v*.apk` from the [Releases page](https://github.com/1024-foundation/1024-wallet/releases/latest).
+2. On your Android phone, open **Settings → Security → Install unknown apps** and allow your browser / file manager to install apps.
+3. Tap the downloaded APK to install.
+
+> The debug APK is signed with the React Native default debug keystore. It is **not** the same signature as a future Play Store release — you will need to uninstall the debug build before installing a production build.
+
+### iOS Beta Access
+
+iOS distribution requires an Apple Developer account and goes through **TestFlight**. We will publish a public TestFlight link here once the first beta is available. See [`docs/iOS_TESTFLIGHT.md`](docs/iOS_TESTFLIGHT.md) for the maintainer release process.
+
+---
+
+## Project Structure
+
+```
+1024Wallet/
+├── android/        # Native Android project
+├── ios/            # Native iOS project
+├── src/            # React Native app source
+├── website/        # Astro landing page (deployed to Vercel)
+├── docs/           # Documentation
+└── App.tsx         # App entry component
 ```
 
-## Step 2: Build and run your app
+## Development
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js `>=20` (see `.nvmrc`)
+- Yarn `1.22.x`
+- For iOS: Xcode 15+, CocoaPods, Ruby (via `bundle install`)
+- For Android: Android Studio with SDK 35, JDK 17
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### Setup
 
 ```sh
-bundle install
+yarn install
+yarn pod:install
 ```
 
-Then, and every time you update your native dependencies, run:
+### Run
 
 ```sh
-bundle exec pod install
+yarn start              # Start Metro
+yarn ios                # Run on iOS Simulator
+yarn android            # Run on Android Emulator / device
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Test & Quality
 
 ```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+yarn test               # Jest unit tests
+yarn typecheck          # TypeScript type-check
+yarn lint               # ESLint
+yarn format             # Prettier
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Building Release Artifacts
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Android (Debug APK)
 
-## Step 3: Modify your app
+```sh
+cd android
+./gradlew assembleDebug
+# Output: android/app/build/outputs/apk/debug/app-debug.apk
+```
 
-Now that you have successfully run the app, let's make changes!
+### Android (Release APK — requires release keystore)
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```sh
+cd android
+./gradlew assembleRelease
+# Output: android/app/build/outputs/apk/release/app-release.apk
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### iOS (Archive for TestFlight)
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+See [`docs/iOS_TESTFLIGHT.md`](docs/iOS_TESTFLIGHT.md) for the full TestFlight upload guide.
 
-## Congratulations! :tada:
+## Landing Page
 
-You've successfully run and modified your React Native App. :partying_face:
+The marketing site lives in [`website/`](website/) and is deployed to **Vercel**. See [`website/README.md`](website/README.md) for details.
 
-### Now what?
+## License
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+[MIT](LICENSE) © 1024 Foundation

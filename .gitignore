@@ -92,5 +92,11 @@ ios/build/
 *.log
 logs/
 
+# Local release artifacts (uploaded to GitHub Releases instead)
+releases/
+*.apk
+*.aab
+*.ipa
+
 # Vercel
 .vercel/
