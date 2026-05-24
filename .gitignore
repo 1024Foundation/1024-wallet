@@ -91,3 +91,6 @@ ios/build/
 # Logs
 *.log
 logs/
+
+# Vercel
+.vercel/

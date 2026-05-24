@@ -1,0 +1,47 @@
+# Vercel only builds the `website/` subfolder (rootDirectory=website),
+# so everything else can be skipped to keep CLI uploads fast.
+# Note: patterns starting with `/` only match the repo root, not nested paths.
+
+# React Native source / artifacts (root only, not website/)
+/android/
+/ios/
+/__tests__/
+/__mocks__/
+/maestro/
+/docs/
+/App.tsx
+/index.js
+/app.json
+/babel.config.js
+/metro.config.js
+/jest.config.js
+/jest.setup.js
+/tsconfig.json
+
+# React Native deps at repo root (do NOT touch website/package.json etc.)
+/node_modules/
+/package.json
+/package-lock.json
+/yarn.lock
+
+# Native tooling
+/Gemfile
+/.bundle/
+/.husky/
+
+# CI / repo hygiene
+/.github/
+/.eslintrc.js
+/.eslintignore
+/.prettierrc.js
+/.prettierignore
+/.watchmanconfig
+/.nvmrc
+/README.md
+/logo.png
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+.claude/
