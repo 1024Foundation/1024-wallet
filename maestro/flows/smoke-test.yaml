@@ -1,0 +1,21 @@
+# 冒烟测试 - 快速验证应用能否启动
+# 运行: maestro test maestro/flows/smoke-test.yaml
+
+appId: com.chain1024.wallet
+---
+# 启动应用
+- launchApp:
+    clearState: true
+
+# 等待欢迎页面
+- assertVisible:
+    text: "欢迎使用"
+    timeout: 10000
+
+# 验证按钮存在
+- assertVisible: "创建新钱包"
+- assertVisible: "导入已有钱包"
+
+# 截图留证
+- takeScreenshot: smoke-test-welcome
+

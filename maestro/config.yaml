@@ -1,0 +1,26 @@
+# Maestro 全局配置
+# https://maestro.mobile.dev/reference/configuration
+
+appId: com.chain1024.wallet
+
+# 执行配置
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - flows/smoke-test.yaml
+    - flows/onboarding/create-wallet.yaml
+    - flows/onboarding/import-wallet.yaml
+
+# 截图配置
+screenshots:
+  enabled: true
+  path: ./maestro-results/screenshots
+
+# 超时配置
+timeout: 30000  # 30秒
+
+# 重试配置
+retry:
+  count: 2
+  delay: 1000
+

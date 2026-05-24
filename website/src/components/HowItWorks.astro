@@ -1,0 +1,50 @@
+---
+import { getTranslations, getLang } from '../i18n/ui';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+
+const steps = [
+  { num: '01', ...t.how.step1 },
+  { num: '02', ...t.how.step2 },
+  { num: '03', ...t.how.step3 },
+];
+---
+
+<section id="how-it-works" class="max-w-6xl mx-auto px-6 py-24">
+  <div class="text-center mb-16">
+    <p
+      class="text-xs text-brand-orange mb-4 tracking-[0.2em] uppercase font-medium"
+    >
+      {t.how.eyebrow}
+    </p>
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+      {t.how.title}
+    </h2>
+    <p class="text-white/60 max-w-2xl mx-auto text-lg">
+      {t.how.subtitle}
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6 relative">
+    <div
+      class="hidden md:block absolute top-8 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+    >
+    </div>
+
+    {
+      steps.map((step) => (
+        <div class="relative text-center">
+          <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-dark border border-white/10 mb-6">
+            <span class="text-brand-cyan font-mono font-bold text-lg">
+              {step.num}
+            </span>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">{step.title}</h3>
+          <p class="text-white/60 leading-relaxed max-w-xs mx-auto">
+            {step.description}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>

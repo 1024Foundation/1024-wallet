@@ -1,0 +1,135 @@
+---
+import Icon from './Icon.astro';
+import { getTranslations, getLang } from '../i18n/ui';
+import { site } from '../config/site';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+const os = t.openSource;
+const repoLabel = site.github.replace(/^https?:\/\//, '');
+---
+
+<section
+  id="open-source"
+  class="relative overflow-hidden py-24 border-y border-white/5"
+>
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <div
+      class="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-brand-cyan/5 blur-[120px]"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-brand-cyan/10 blur-[100px]"
+    >
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: text + points + CTA -->
+      <div>
+        <p
+          class="text-xs text-brand-cyan mb-4 tracking-[0.2em] uppercase font-medium"
+        >
+          {os.eyebrow}
+        </p>
+
+        <h2
+          class="text-4xl md:text-5xl font-bold mb-6 tracking-tight leading-tight"
+        >
+          {os.title1}<br />
+          <span
+            class="bg-gradient-to-r from-brand-cyan to-brand-orange bg-clip-text text-transparent"
+          >
+            {os.title2}
+          </span>
+        </h2>
+
+        <p class="text-white/60 text-lg mb-8 leading-relaxed">
+          {os.body}
+        </p>
+
+        <ul class="space-y-3 mb-10">
+          {
+            [os.point1, os.point2, os.point3].map((p) => (
+              <li class="flex items-start gap-3">
+                <div class="shrink-0 mt-1 w-5 h-5 rounded-full bg-brand-cyan/15 flex items-center justify-center">
+                  <Icon name="check" size={12} class="text-brand-cyan" />
+                </div>
+                <div>
+                  <span class="font-medium text-white">{p.title}</span>
+                  <span class="text-white/50"> — {p.description}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-brand-cyan text-brand-dark font-semibold hover:bg-brand-cyan/90 transition shadow-lg shadow-brand-cyan/20"
+          >
+            <Icon name="github" size={18} />
+            <span>{t.github.star}</span>
+          </a>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-white/70 hover:text-white transition text-sm font-medium"
+          >
+            {os.viewSource}
+            <Icon name="arrow" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: file tree visual (terminal mockup) -->
+      <div class="relative">
+        <div
+          class="rounded-2xl border border-white/10 bg-brand-dark/80 backdrop-blur-sm overflow-hidden shadow-2xl shadow-black/40"
+        >
+          <div
+            class="flex items-center gap-2 px-4 py-3 border-b border-white/5 bg-white/[0.02]"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500/40"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/40"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500/40"></span>
+            <span class="ml-3 text-white/40 text-[10px] font-mono truncate"
+              >{repoLabel}</span
+            >
+          </div>
+
+          <div class="p-5 font-mono text-xs text-white/70 leading-[1.8]">
+            <div class="text-brand-cyan font-semibold">src/</div>
+            <div>├── core/</div>
+            <div>│   ├── <span class="text-brand-cyan">crypto/</span></div>
+            <div>│   ├── <span class="text-brand-cyan">storage/</span></div>
+            <div>│   ├── walletconnect/</div>
+            <div>│   ├── mwa/</div>
+            <div>│   ├── swap/</div>
+            <div>│   ├── security/</div>
+            <div>│   ├── chains/</div>
+            <div>│   ├── accounts/</div>
+            <div>│   ├── browser/</div>
+            <div>│   ├── transactions/</div>
+            <div>│   └── tokens/</div>
+            <div>├── app/</div>
+            <div>│   ├── screens/</div>
+            <div>│   ├── components/</div>
+            <div>│   └── store/</div>
+            <div>└── polyfills/</div>
+
+            <div
+              class="mt-4 pt-4 border-t border-white/5 text-white/40 text-[10px] italic font-sans not-italic"
+            >
+              {os.treeNote}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import { getTranslations, getLang } from '../i18n/ui';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+
+const chains = [
+  { name: 'Ethereum', color: '#627EEA' },
+  { name: 'Solana', color: '#9945FF' },
+  { name: '1024', color: '#4cf8f0' },
+  { name: 'Polygon', color: '#8247E5' },
+  { name: 'BNB Chain', color: '#F0B90B' },
+  { name: 'Arbitrum', color: '#28A0F0' },
+  { name: 'Optimism', color: '#FF0420' },
+  { name: 'Base', color: '#0052FF' },
+];
+---
+
+<section id="chains" class="border-y border-white/5 py-14">
+  <div class="max-w-6xl mx-auto px-6">
+    <p
+      class="text-center text-xs text-white/40 mb-8 tracking-[0.2em] uppercase"
+    >
+      {t.chains.label}
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+      {
+        chains.map((chain) => (
+          <div class="flex items-center gap-2 text-white/70">
+            <span
+              class="w-3 h-3 rounded-full"
+              style={`background-color: ${chain.color}`}
+            />
+            <span class="text-base font-medium">{chain.name}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

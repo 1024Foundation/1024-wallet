@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { getTranslations, getLang, nonDefaultLangs } from '../../i18n/ui';
+
+export const getStaticPaths = (() =>
+  nonDefaultLangs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const t = getTranslations(getLang(Astro.currentLocale));
+const p = t.privacy;
+---
+
+<Layout page="privacy">
+  <article class="max-w-3xl mx-auto px-6 py-20">
+    <h1 class="text-4xl font-bold mb-4">{p.title}</h1>
+    <p class="text-sm text-white/40 mb-12">{p.updated}</p>
+
+    <div class="space-y-8 text-white/70 leading-relaxed">
+      <section>
+        <h2 class="text-2xl font-semibold text-white mb-3">{p.overviewTitle}</h2>
+        <p>{p.overviewBody}</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-white mb-3">{p.notCollectTitle}</h2>
+        <ul class="list-disc list-inside space-y-2">
+          <li>{p.notCollect1}</li>
+          <li>{p.notCollect2}</li>
+          <li>{p.notCollect3}</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-white mb-3">{p.mayUseTitle}</h2>
+        <ul class="list-disc list-inside space-y-2">
+          <li>{p.mayUse1}</li>
+          <li>{p.mayUse2}</li>
+          <li>{p.mayUse3}</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-white mb-3">{p.contactTitle}</h2>
+        <p>
+          {p.contactBody}
+          <a
+            href={`mailto:${p.contactEmail}`}
+            class="text-brand-cyan hover:text-brand-cyan/80"
+          >
+            {p.contactEmail}
+          </a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,94 @@
+---
+import DownloadButtons from './DownloadButtons.tsx';
+import ComingSoonBadges from './ComingSoonBadges.astro';
+import Icon from './Icon.astro';
+import { getTranslations, getLang } from '../i18n/ui';
+import { site, isAppLaunched } from '../config/site';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+const launched = isAppLaunched();
+---
+
+<section id="download" class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <div
+      class="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-brand-cyan/10 blur-[120px]"
+    >
+    </div>
+    <div
+      class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-brand-orange/10 blur-[100px]"
+    >
+    </div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#111111_70%)]"
+    >
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 pt-20 md:pt-28 pb-24 text-center">
+    <span
+      class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full border border-white/10 bg-white/5 text-xs text-white/70"
+    >
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span>
+      {t.hero.badge}
+    </span>
+
+    <h1
+      class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-[1.05]"
+    >
+      {t.hero.titlePrefix}
+      <span
+        class="bg-gradient-to-r from-brand-cyan to-brand-orange bg-clip-text text-transparent"
+      >
+        {t.hero.titleAccent}
+      </span>
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-lg md:text-xl text-white/60 mb-10">
+      {t.hero.subtitle}
+    </p>
+
+    {
+      launched ? (
+        <DownloadButtons
+          size="lg"
+          appStoreUrl={site.appStore ?? '#'}
+          playStoreUrl={site.playStore ?? '#'}
+          labels={t.download}
+          client:visible
+        />
+      ) : (
+        <div class="flex flex-col items-center gap-6">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-brand-cyan text-brand-dark font-semibold hover:bg-brand-cyan/90 transition shadow-lg shadow-brand-cyan/20"
+          >
+            <Icon name="github" size={20} />
+            <span>{t.github.star}</span>
+          </a>
+          <ComingSoonBadges size="lg" />
+          <p class="text-sm text-white/40 max-w-md">{t.preLaunch.note}</p>
+        </div>
+      )
+    }
+
+    <div
+      class="mt-10 flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-sm text-white/40"
+    >
+      <span class="inline-flex items-center gap-2">
+        <Icon name="check" size={16} class="text-brand-cyan" />
+        {t.hero.pill1}
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <Icon name="check" size={16} class="text-brand-cyan" />
+        {t.hero.pill2}
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <Icon name="check" size={16} class="text-brand-cyan" />
+        {t.hero.pill3}
+      </span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getTranslations, getLang, languages } from '../i18n/ui';
+import { localizedPath } from '../i18n/utils';
+
+interface Props {
+  page?: 'home' | 'privacy' | 'terms' | 'security';
+}
+
+const { page = 'home' } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = getTranslations(lang);
+
+const metaTitle =
+  page === 'privacy'
+    ? t.meta.privacyTitle
+    : page === 'terms'
+      ? t.meta.termsTitle
+      : page === 'security'
+        ? t.meta.securityTitle
+        : t.meta.title;
+
+const metaDesc =
+  page === 'privacy'
+    ? t.meta.privacyDesc
+    : page === 'terms'
+      ? t.meta.termsDesc
+      : page === 'security'
+        ? t.meta.securityDesc
+        : t.meta.description;
+
+const currentPath = Astro.url.pathname;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDesc} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      languages.map((l) => (
+        <link
+          rel="alternate"
+          hreflang={l.code}
+          href={site + localizedPath(l.code, currentPath)}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={site + localizedPath('en', currentPath)}
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

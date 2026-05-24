@@ -1,0 +1,44 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "types": ["jest", "node"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@app/*": ["src/app/*"],
+      "@core/*": ["src/core/*"],
+      "@components/*": ["src/app/components/*"],
+      "@screens/*": ["src/app/screens/*"],
+      "@navigation/*": ["src/app/navigation/*"],
+      "@theme/*": ["src/app/theme/*"],
+      "@utils/*": ["src/core/utils/*"],
+      "@config/*": ["src/core/config/*"],
+      "@storage/*": ["src/core/storage/*"],
+      "@chains/*": ["src/core/chains/*"],
+      "@assets/*": ["src/assets/*"],
+      "@polyfills/*": ["src/polyfills/*"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "App.tsx",
+    "index.js",
+    "__tests__/**/*.ts",
+    "__tests__/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "ios", "android", "coverage", "babel.config.js", "metro.config.js"]
+}

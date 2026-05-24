@@ -1,0 +1,24 @@
+# Build outputs
+android/
+ios/
+node_modules/
+.next/
+dist/
+build/
+
+# Generated files
+*.lock
+*.log
+coverage/
+
+# Assets
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.webp
+*.webm
+
+

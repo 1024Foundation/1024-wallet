@@ -1,0 +1,27 @@
+---
+interface Props {
+  rotate?: number;
+  class?: string;
+}
+
+const { rotate = 0, class: className = '' } = Astro.props;
+---
+
+<div
+  class={`relative ${className}`}
+  style={`transform: rotate(${rotate}deg)`}
+>
+  <div
+    class="relative w-[260px] h-[540px] rounded-[44px] bg-gradient-to-b from-white/10 to-white/[0.02] border border-white/10 p-2 shadow-2xl shadow-black/50"
+  >
+    <div
+      class="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-5 rounded-full bg-black z-10"
+    >
+    </div>
+    <div
+      class="w-full h-full rounded-[36px] overflow-hidden bg-brand-dark relative"
+    >
+      <slot />
+    </div>
+  </div>
+</div>

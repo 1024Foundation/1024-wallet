@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import ChainBadges from '../../components/ChainBadges.astro';
+import Features from '../../components/Features.astro';
+import OpenSource from '../../components/OpenSource.astro';
+import Showcase from '../../components/Showcase.astro';
+import Security from '../../components/Security.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { nonDefaultLangs } from '../../i18n/ui';
+
+export const getStaticPaths = (() =>
+  nonDefaultLangs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+---
+
+<Layout page="home">
+  <Hero />
+  <ChainBadges />
+  <Features />
+  <OpenSource />
+  <Showcase />
+  <HowItWorks />
+  <Security />
+  <FAQ />
+  <CTA />
+</Layout>

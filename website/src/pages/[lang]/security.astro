@@ -1,0 +1,93 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { getTranslations, getLang, nonDefaultLangs } from '../../i18n/ui';
+
+export const getStaticPaths = (() =>
+  nonDefaultLangs.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const t = getTranslations(getLang(Astro.currentLocale));
+const p = t.securityPage;
+
+const layers = [
+  {
+    icon: 'lock',
+    title: p.storageTitle,
+    points: [p.storage1, p.storage2, p.storage3, p.storage4],
+  },
+  {
+    icon: 'key',
+    title: p.derivationTitle,
+    points: [p.derivation1, p.derivation2, p.derivation3, p.derivation4],
+  },
+  {
+    icon: 'shield',
+    title: p.txTitle,
+    points: [p.tx1, p.tx2, p.tx3, p.tx4],
+  },
+  {
+    icon: 'eye_off',
+    title: p.privacyTitle,
+    points: [p.privacy1, p.privacy2, p.privacy3, p.privacy4],
+  },
+] as const;
+---
+
+<Layout page="security">
+  <article class="max-w-5xl mx-auto px-6 py-20">
+    <p
+      class="text-xs text-brand-cyan mb-4 tracking-[0.2em] uppercase font-medium"
+    >
+      {p.eyebrow}
+    </p>
+    <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
+      {p.title1}
+      <br />
+      {p.title2}
+    </h1>
+    <p class="text-white/60 text-lg max-w-2xl mb-16">{p.subtitle}</p>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      {
+        layers.map((l) => (
+          <div class="p-7 rounded-2xl border border-white/10 bg-white/[0.02]">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5 bg-brand-cyan/10 text-brand-cyan">
+              <Icon name={l.icon} size={22} />
+            </div>
+            <h3 class="text-xl font-semibold mb-4">{l.title}</h3>
+            <ul class="space-y-2 text-sm text-white/60">
+              {l.points.map((pt) => (
+                <li class="flex items-start gap-2">
+                  <Icon
+                    name="check"
+                    size={14}
+                    class="text-brand-cyan mt-1 shrink-0"
+                  />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-16 p-8 rounded-2xl border border-brand-orange/20 bg-brand-orange/5"
+    >
+      <h3 class="text-xl font-semibold mb-3 flex items-center gap-2">
+        <Icon name="shield" size={20} class="text-brand-orange" />
+        {p.disclosureTitle}
+      </h3>
+      <p class="text-white/70 mb-4 leading-relaxed">{p.disclosureBody}</p>
+      <a
+        href={`mailto:${p.disclosureEmail}`}
+        class="inline-flex items-center gap-2 text-brand-orange hover:text-brand-orange/80 transition font-medium"
+      >
+        {p.disclosureEmail}
+        <Icon name="arrow" size={16} />
+      </a>
+    </div>
+  </article>
+</Layout>

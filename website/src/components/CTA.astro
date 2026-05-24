@@ -1,0 +1,66 @@
+---
+import DownloadButtons from './DownloadButtons.tsx';
+import ComingSoonBadges from './ComingSoonBadges.astro';
+import Icon from './Icon.astro';
+import { getTranslations, getLang } from '../i18n/ui';
+import { site, isAppLaunched } from '../config/site';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+const launched = isAppLaunched();
+---
+
+<section class="max-w-6xl mx-auto px-6 py-24">
+  <div
+    class="relative overflow-hidden rounded-3xl border border-white/10 px-8 py-20 md:py-24 text-center"
+  >
+    <div class="absolute inset-0 -z-10">
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-brand-cyan/15 via-brand-dark to-brand-orange/15"
+      >
+      </div>
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-brand-cyan/20 blur-[120px]"
+      >
+      </div>
+    </div>
+
+    <h2
+      class="text-4xl md:text-6xl font-bold mb-6 tracking-tight leading-tight"
+    >
+      {t.cta.titleLine1}{' '}
+      <span
+        class="bg-gradient-to-r from-brand-cyan to-brand-orange bg-clip-text text-transparent"
+      >
+        {t.cta.titleAccent}
+      </span>{t.cta.titleLine2}
+    </h2>
+    <p class="text-white/70 text-lg max-w-2xl mx-auto mb-10">
+      {t.cta.subtitle}
+    </p>
+
+    {
+      launched ? (
+        <DownloadButtons
+          size="lg"
+          appStoreUrl={site.appStore ?? '#'}
+          playStoreUrl={site.playStore ?? '#'}
+          labels={t.download}
+          client:visible
+        />
+      ) : (
+        <div class="flex flex-col items-center gap-6">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-brand-cyan text-brand-dark font-semibold hover:bg-brand-cyan/90 transition shadow-lg shadow-brand-cyan/20"
+          >
+            <Icon name="github" size={20} />
+            <span>{t.github.star}</span>
+          </a>
+          <ComingSoonBadges size="lg" />
+        </div>
+      )
+    }
+  </div>
+</section>

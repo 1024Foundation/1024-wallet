@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { languages, getLang, ui } from '../i18n/ui';
+import { localizedPath } from '../i18n/utils';
+
+const currentLang = getLang(Astro.currentLocale);
+const currentName = ui[currentLang].langName;
+const pathname = Astro.url.pathname;
+---
+
+<details class="relative lang-switcher group">
+  <summary
+    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-white/70 hover:text-white hover:bg-white/5 transition cursor-pointer list-none"
+  >
+    <Icon name="globe" size={16} />
+    <span class="hidden sm:inline">{currentName}</span>
+    <Icon
+      name="chevron"
+      size={14}
+      class="text-white/40 group-open:rotate-180 transition-transform"
+    />
+  </summary>
+
+  <ul
+    class="absolute right-0 mt-2 w-44 rounded-xl border border-white/10 bg-brand-dark/95 backdrop-blur-md py-2 shadow-xl shadow-black/40 z-50"
+  >
+    {
+      languages.map((l) => (
+        <li>
+          <a
+            href={localizedPath(l.code, pathname)}
+            class:list={[
+              'block px-4 py-2 text-sm transition',
+              l.code === currentLang
+                ? 'text-brand-cyan'
+                : 'text-white/70 hover:bg-white/5 hover:text-white',
+            ]}
+          >
+            {l.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  /* Hide default disclosure marker */
+  .lang-switcher summary::-webkit-details-marker {
+    display: none;
+  }
+  .lang-switcher summary::marker {
+    display: none;
+    content: '';
+  }
+</style>

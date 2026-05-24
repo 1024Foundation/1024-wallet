@@ -1,0 +1,35 @@
+---
+import FeatureCard from './FeatureCard.astro';
+import { getTranslations, getLang } from '../i18n/ui';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+
+const features = [
+  { icon: 'wallet', accent: 'cyan', ...t.features.selfCustody },
+  { icon: 'link', accent: 'orange', ...t.features.multichain },
+  { icon: 'compass', accent: 'cyan', ...t.features.browser },
+  { icon: 'globe', accent: 'orange', ...t.features.walletconnect },
+  { icon: 'repeat', accent: 'cyan', ...t.features.swap },
+  { icon: 'shield', accent: 'orange', ...t.features.securityFeature },
+] as const;
+---
+
+<section id="features" class="max-w-6xl mx-auto px-6 py-24">
+  <div class="text-center mb-16">
+    <p
+      class="text-xs text-brand-cyan mb-4 tracking-[0.2em] uppercase font-medium"
+    >
+      {t.features.eyebrow}
+    </p>
+    <h2 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+      {t.features.title}
+    </h2>
+    <p class="text-white/60 max-w-2xl mx-auto text-lg">
+      {t.features.subtitle}
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {features.map((f) => <FeatureCard {...f} />)}
+  </div>
+</section>

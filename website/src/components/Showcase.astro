@@ -1,0 +1,192 @@
+---
+import PhoneMockup from './PhoneMockup.astro';
+import { getTranslations, getLang } from '../i18n/ui';
+
+const t = getTranslations(getLang(Astro.currentLocale));
+const s = t.showcase;
+---
+
+<section class="relative overflow-hidden py-24">
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-brand-cyan/5 blur-[120px]"
+    >
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p
+        class="text-xs text-brand-orange mb-4 tracking-[0.2em] uppercase font-medium"
+      >
+        {s.eyebrow}
+      </p>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+        {s.title}
+      </h2>
+      <p class="text-white/60 max-w-2xl mx-auto text-lg">
+        {s.subtitle}
+      </p>
+    </div>
+
+    <div
+      class="relative flex justify-center items-end gap-4 md:gap-8 px-4"
+    >
+      <PhoneMockup rotate={-6} class="hidden md:block opacity-60 -mb-12">
+        <div class="p-6 pt-12">
+          <div class="text-xs text-white/40 mb-2">{s.totalAssets}</div>
+          <div class="text-3xl font-bold mb-1">$12,438</div>
+          <div class="text-xs text-brand-cyan">+ $324 (2.7%)</div>
+          <div class="grid grid-cols-4 gap-2 mt-6">
+            {
+              [s.send, s.receive, s.swap, s.buy].map((label) => (
+                <div class="flex flex-col items-center">
+                  <div class="w-10 h-10 rounded-full bg-white/5 mb-1" />
+                  <div class="text-[10px] text-white/60">{label}</div>
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-6 space-y-2">
+            {
+              [
+                { name: 'ETH', balance: '1.24', usd: '$3,820' },
+                { name: 'SOL', balance: '52.0', usd: '$8,310' },
+                { name: '1024', balance: '10240', usd: '$308' },
+              ].map((tk) => (
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-cyan/40 to-brand-orange/40" />
+                    <div>
+                      <div class="text-xs font-medium">{tk.name}</div>
+                      <div class="text-[10px] text-white/40">{tk.balance}</div>
+                    </div>
+                  </div>
+                  <div class="text-xs">{tk.usd}</div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </PhoneMockup>
+
+      <PhoneMockup class="z-10">
+        <div class="p-6 pt-12">
+          <div class="flex items-center gap-2 mb-6">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-cyan to-brand-orange" />
+            <div>
+              <div class="text-[10px] text-white/40">Account 1</div>
+              <div class="text-xs font-mono">0x7d2…f4a1</div>
+            </div>
+          </div>
+          <div class="text-xs text-white/40 mb-2">{s.totalAssets}</div>
+          <div class="text-4xl font-bold mb-1">
+            $24,180<span class="text-xl text-white/40">.42</span>
+          </div>
+          <div class="text-xs text-brand-cyan mb-6">+ $648.20 (2.74%)</div>
+
+          <div class="grid grid-cols-4 gap-2 mb-6">
+            {
+              [
+                { label: s.send, color: 'cyan' },
+                { label: s.receive, color: 'cyan' },
+                { label: s.swap, color: 'orange' },
+                { label: s.buy, color: 'orange' },
+              ].map((b) => (
+                <div class="flex flex-col items-center gap-1">
+                  <div
+                    class={`w-11 h-11 rounded-full ${b.color === 'cyan' ? 'bg-brand-cyan/15' : 'bg-brand-orange/15'}`}
+                  />
+                  <div class="text-[10px] text-white/70">{b.label}</div>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="flex gap-2 mb-4 text-[10px]">
+            <div class="px-3 py-1 rounded-full bg-white/10">{s.tokens}</div>
+            <div class="px-3 py-1 rounded-full text-white/40">{s.nft}</div>
+            <div class="px-3 py-1 rounded-full text-white/40">{s.activity}</div>
+          </div>
+
+          <div class="space-y-2">
+            {
+              [
+                { name: 'ETH', sub: 'Ethereum', balance: '2.84', usd: '$8,738' },
+                { name: 'SOL', sub: 'Solana', balance: '108.2', usd: '$17,290' },
+                { name: '1024', sub: '1024 Chain', balance: '52,400', usd: '$1,572' },
+                { name: 'USDC', sub: 'Polygon', balance: '580.0', usd: '$580.00' },
+              ].map((tk, i) => (
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03]">
+                  <div class="flex items-center gap-2.5">
+                    <div
+                      class={`w-9 h-9 rounded-full bg-gradient-to-br ${i % 2 === 0 ? 'from-brand-cyan/50 to-brand-cyan/20' : 'from-brand-orange/50 to-brand-orange/20'}`}
+                    />
+                    <div>
+                      <div class="text-xs font-medium">{tk.name}</div>
+                      <div class="text-[10px] text-white/40">{tk.sub}</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs font-medium">{tk.usd}</div>
+                    <div class="text-[10px] text-white/40">{tk.balance}</div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </PhoneMockup>
+
+      <PhoneMockup rotate={6} class="hidden md:block opacity-60 -mb-12">
+        <div class="p-6 pt-12">
+          <div class="text-xs text-white/40 mb-1">{s.swap}</div>
+          <div class="text-lg font-semibold mb-6">{s.swapTokens}</div>
+
+          <div class="p-4 rounded-2xl bg-white/[0.03] mb-2">
+            <div class="text-[10px] text-white/40 mb-1">{s.youPay}</div>
+            <div class="flex items-center justify-between">
+              <div class="text-xl font-semibold">1.0</div>
+              <div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10">
+                <div class="w-5 h-5 rounded-full bg-gradient-to-br from-brand-cyan/50 to-brand-cyan/20" />
+                <div class="text-xs">ETH</div>
+              </div>
+            </div>
+            <div class="text-[10px] text-white/40 mt-1">≈ $3,076.50</div>
+          </div>
+
+          <div class="flex justify-center my-1">
+            <div class="w-8 h-8 rounded-full bg-brand-cyan/15 flex items-center justify-center text-brand-cyan">
+              ↓
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/[0.03] mb-4">
+            <div class="text-[10px] text-white/40 mb-1">{s.youReceive}</div>
+            <div class="flex items-center justify-between">
+              <div class="text-xl font-semibold">19.45</div>
+              <div class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10">
+                <div class="w-5 h-5 rounded-full bg-gradient-to-br from-brand-orange/50 to-brand-orange/20" />
+                <div class="text-xs">SOL</div>
+              </div>
+            </div>
+            <div class="text-[10px] text-white/40 mt-1">≈ $3,073.40</div>
+          </div>
+
+          <div class="text-[10px] text-white/40 space-y-1 mb-4">
+            <div class="flex justify-between">
+              <span>{s.slippage}</span><span class="text-white/70">0.5%</span>
+            </div>
+            <div class="flex justify-between">
+              <span>{s.route}</span><span class="text-white/70">Jupiter</span>
+            </div>
+          </div>
+
+          <div class="w-full py-3 rounded-xl bg-brand-cyan text-brand-dark text-center text-sm font-semibold">
+            {s.confirmSwap}
+          </div>
+        </div>
+      </PhoneMockup>
+    </div>
+  </div>
+</section>
